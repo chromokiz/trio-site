@@ -1,1 +1,4 @@
 .vscode/
+
+#keep data out of git repo to keep downlaod small
+/backend/downloadedData/
