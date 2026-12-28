@@ -1,11 +1,35 @@
 <script setup></script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <body>
+
+    <nav>
+      <div>
+        <router-link to="/" class="list-item">Home Page</router-link>
+      </div>
+      <div>
+        <router-link to="example" class="list-item">Example Page</router-link>
+      </div>
+    </nav>
+    
+    <div>
+      <router-view/>
+    </div>
+  </body>
 </template>
 
-<style scoped></style>
+<style scoped>
+  body{
+    background-color: lightgrey;
+    margin-left: 3rem;
+    margin-right: 3rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  nav{
+    padding-top: 1rem;
+    display: flex;
+    justify-content: space-evenly;
+  }
+</style>
