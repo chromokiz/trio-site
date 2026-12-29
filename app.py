@@ -30,17 +30,18 @@ def test():
 def getItem():
     itemQuery = flask.request.args.get("item","").strip()
     itemId = 0
+    results = None
     try:
         itemId = int(itemQuery)
+        results = DatabaseManager.GetItemById(itemId)
     except:
-        pass
+        results = DatabaseManager.GetAllItems()
 
-    results = DatabaseManager.GetItemById(itemId)
     return flask.jsonify(dict(results))
 
 @site.route("/api/lol/images/<path:filename>")
 def getImage(filename):
-    return flask.send_from_directory(imageFolder, filename) 
+    return flask.send_from_directory(imageFolder, filename)
 
 if __name__ == "__main__":
     print("Server Started!")

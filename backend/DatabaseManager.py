@@ -72,6 +72,15 @@ def GetItemById(itemId):
     database.close()
     return result
 
+def GetAllItems():
+    database = sqlite3.connect(dbPath)
+    database.row_factory = sqlite3.Row
+    result = database.execute(
+        "SELECT id, itemName FROM items",
+    ).fetchall()
+    database.close()
+    return result
+
 def AddItem(id, itemName, cost=0, stats = {}, passives="", limitation=""):
     attackDamage=stats.get("attack damage", 0)
     criticalStrike=stats.get("critical strike chance", 0)
