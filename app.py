@@ -2,10 +2,13 @@ import os
 import flask
 import pathlib
 import waitress
+from backend import WikiScraper
+from backend import DatabaseManager
 
 debugMode = os.getenv("DEBUG_MODE", "false").lower() == "true"
 site = flask.Flask(__name__)
 frontend = pathlib.Path(__file__).parent / "frontend" / "trio-site" / "dist"
+imageFolder = pathlib.Path(__file__).parent / "backend" / "downloadedData" / "images"
 
 @site.route("/", defaults={"path": ""})
 @site.route("/<path:path>")
@@ -22,6 +25,22 @@ def test():
     return {
         "test": "hello"
     }
+
+@site.route("/api/lol/items/")
+def getItem():
+    itemQuery = flask.request.args.get("item","").strip()
+    itemId = 0
+    try:
+        itemId = int(itemQuery)
+    except:
+        pass
+
+    results = DatabaseManager.GetItemById(itemId)
+    return flask.jsonify(dict(results))
+
+@site.route("/api/lol/images/<path:filename>")
+def getImage(filename):
+    return flask.send_from_directory(imageFolder, filename) 
 
 if __name__ == "__main__":
     print("Server Started!")
