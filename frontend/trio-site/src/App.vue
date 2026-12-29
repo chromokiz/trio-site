@@ -6,8 +6,10 @@
       return{
         bgColor : "lightgrey",
         navColor : "lightblue",
+        footColor : "darkgrey",
         storedDefaultBgColor : "lightgrey",
         storedDefaultNavColor : "lightblue",
+        storedDefaultFootColor : "darkgrey",
       }
     },
 
@@ -26,6 +28,14 @@
         }else{
           this.navColor = color
         }
+      },
+
+      changeFoot(color){
+        if(color == "setToDefault"){
+          this.footColor = this.storedDefaultFootColor
+        }else{
+          this.footColor = color
+        }
       }
     }
   }
@@ -43,15 +53,16 @@
     </nav>
     
     <div class="side-squish">
-      <router-view @change-background="changeBg" @change-nav="changeNav"/>
+      <router-view @change-background="changeBg" @change-nav="changeNav" @change-foot="changeFoot"/>
     </div>
+
+    <footer></footer>
   </body>
 </template>
 
 <style scoped>
   body{
     background-color: v-bind(bgColor);
-    padding-bottom: 3rem;
   }
 
   .side-squish{
@@ -67,5 +78,12 @@
     padding-bottom: 1rem;
     display: flex;
     justify-content: space-evenly;
+  }
+
+  footer{
+    background-color: v-bind(footColor);
+    margin-top: 2rem;
+    padding-top: 3rem;
+    padding-bottom: 1rem;
   }
 </style>
