@@ -5,7 +5,7 @@ import waitress
 
 debugMode = os.getenv("DEBUG_MODE", "false").lower() == "true"
 site = flask.Flask(__name__)
-frontend = pathlib.Path(__file__).parent / "frontend" / "dist"
+frontend = pathlib.Path(__file__).parent / "frontend" / "trio-site" / "dist"
 
 @site.route("/", defaults={"path": ""})
 @site.route("/<path:path>")
