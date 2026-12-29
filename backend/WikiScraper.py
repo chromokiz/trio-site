@@ -79,9 +79,9 @@ def getItemStats(item):
                 splitLocation = statText.find(" ")
                 statName = statText[splitLocation+1:]
                 statAmount = statText[0:splitLocation]
-                if statAmount.find("%") and statName == "movement speed":
+                if statAmount.find("%")!=-1 and statName == "movement speed":
                     statName = "movement speed percent"
-                if statAmount.find("%") and statName == "magic penetration":
+                if statAmount.find("%")!=-1 and statName == "magic penetration":
                     statName = "magic penetration percent"
                 statAmount = statAmount.replace("+","")
                 statAmount = statAmount.replace("%","")
@@ -93,9 +93,9 @@ def getItemStats(item):
                 splitLocation = statText.find(" ")
                 statName = statText[splitLocation+1:]
                 statAmount = statText[0:splitLocation]
-                if statAmount.find("%") and statName == "movement speed":
+                if statAmount.find("%")!=-1 and statName == "movement speed":
                     statName = "movement speed percent"
-                if statAmount.find("%") and statName == "magic penetration":
+                if statAmount.find("%")!=-1 and statName == "magic penetration":
                     statName = "magic penetration percent"
                 statAmount = statAmount.replace("+","")
                 statAmount = statAmount.replace("%","")
