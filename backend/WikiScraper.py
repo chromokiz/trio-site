@@ -95,6 +95,8 @@ def getItemStats(item):
                 statAmount = statText[0:splitLocation]
                 if statAmount.find("%") and statName == "movement speed":
                     statName = "movement speed percent"
+                if statAmount.find("%") and statName == "magic penetration":
+                    statName = "magic penetration percent"
                 statAmount = statAmount.replace("+","")
                 statAmount = statAmount.replace("%","")
                 statList[statName] = statAmount
