@@ -10,6 +10,7 @@ def GrabPage(url : str):
 
 ImageSource = "https://wiki.leagueoflegends.com"
 def DownloadImage(path : str, filename : str):
+    filename = filename.lower()
     fileLocation = "backend/downloadedData/images/"+filename
 
     filePath = pathlib.Path(__file__).parent / "downloadedData" / "images" / filename
@@ -103,8 +104,27 @@ def getItemStats(item):
         if passiveDiv != None:
             passiveListHTML = passiveDiv.find_next("div", class_="infobox-section").select(".infobox-data-value")
             for passiveAbility in passiveListHTML:
+                for img in passiveAbility.find_all("img"):
+                    if "Melee" in img.get("alt",""):
+                        img.replace_with("(Melee)")
+                    elif "Ranged" in img.get("alt",""):
+                        img.replace_with("(Ranged)")
+
+
                 text = passiveAbility.get_text(" ", strip=True)
                 passiveList.append(text)
+
+        active = ""
+        activeDiv = soup.find("div", string="Active")
+        if activeDiv != None:
+            activeStat = activeDiv.find_next("div", class_="infobox-section").select_one(".infobox-data-value")
+            active = activeStat.get_text(" ", strip=True)
+
+        limitation = ""
+        limitDiv = soup.find("div", string="Limitations")
+        if limitDiv != None:
+            limitStat = limitDiv.find_next("div", class_="infobox-section").select_one(".infobox-data-value")
+            limitation = limitStat.get_text(" ", strip=True)
 
         idDiv = soup.find("div", string="ID")
         idValue = idDiv.find_next("div", class_="infobox-data-value").text
@@ -112,12 +132,12 @@ def getItemStats(item):
         costDiv = soup.find("div", string="Cost")
         costValue = costDiv.find_next("div", class_="infobox-data-value").text
 
-        CreateItemHelper(itemWithSpace, idValue, statList, passiveList, costValue)
+        CreateItemHelper(itemWithSpace, idValue, statList, active, passiveList, limitation, costValue)
 
 
-def CreateItemHelper(name,id,stats,passives,cost):
+def CreateItemHelper(name,id,stats,active,passives,limitation,cost):
     joinedPassives = " ඞ ".join(passives)
-    DatabaseManager.AddItem(id=id, itemName=name, cost=cost, stats=stats, passives=joinedPassives)
+    DatabaseManager.AddItem(id=id, itemName=name, cost=cost, stats=stats, actives=active, passives=joinedPassives, limitation=limitation)
 
 soup = GrabPage("https://wiki.leagueoflegends.com/en-us/Item")
 itemList = CollectItems(soup)

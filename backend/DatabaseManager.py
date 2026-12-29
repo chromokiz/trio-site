@@ -17,7 +17,6 @@ def InitDatabase():
             attackDamage INT NOT NULL,
             criticalStrike INT NOT NULL,
             attackSpeed INT NOT NULL,
-            onHitEffects INT NOT NULL,
             
             armorPenetration INT NOT NULL,
             lethality INT NOT NULL,
@@ -46,6 +45,7 @@ def InitDatabase():
             healAndShieldPower INT NOT NULL,
             tenacity INT NOT NULL,
 
+            actives TEXT NOT NULL,
             passives TEXT NOT NULL,
             limitation INT NOT NULL
         );
@@ -72,6 +72,36 @@ def GetItemById(itemId):
     database.close()
     return result
 
+def GetItemsByStat(statName):
+    allStats = GetStats()
+    if statName not in allStats:
+        return
+    database = sqlite3.connect(dbPath)
+    database.row_factory = sqlite3.Row
+    result = database.execute(
+        f"SELECT * FROM items WHERE {statName} > 0 ORDER BY {statName} DESC",
+    ).fetchall()
+    database.close()
+
+    itemList = []
+    for item in result:
+        itemList.append(dict(item))    
+    
+    return itemList
+
+def GetStats():
+    database = sqlite3.connect(dbPath)
+    result = database.execute(
+        "SELECT name FROM pragma_table_info('items')",
+    ).fetchall()
+    database.close()
+    statList = []
+
+    for stat in result:
+        statList.append(stat[0])
+
+    return statList
+
 def GetAllItems():
     database = sqlite3.connect(dbPath)
     database.row_factory = sqlite3.Row
@@ -81,11 +111,10 @@ def GetAllItems():
     database.close()
     return result
 
-def AddItem(id, itemName, cost=0, stats = {}, passives="", limitation=""):
+def AddItem(id, itemName, cost=0, stats = {}, actives = "", passives="", limitation=""):
     attackDamage=stats.get("attack damage", 0)
     criticalStrike=stats.get("critical strike chance", 0)
     attackSpeed=stats.get("attack speed", 0)
-    onHitEffects=stats.get("", 0)
     armorPenetration=stats.get("armor penetration", 0)
     lethality=stats.get("lethality", 0)
     abilityPower=stats.get("ability power", 0)
@@ -110,8 +139,8 @@ def AddItem(id, itemName, cost=0, stats = {}, passives="", limitation=""):
     database = sqlite3.connect(dbPath)
     try:
         cursor = database.execute(
-            "INSERT INTO items (id, itemName, cost, attackDamage, criticalStrike, attackSpeed, onHitEffects, armorPenetration, lethality, abilityPower, mana, manaRegeneration, magicPenetration, magicLethality, health, healthRegeneration, armor, magicResistance, abilityHaste, movementSpeed, percentMovementSpeed, lifeSteal, omnivamp, healAndShieldPower, tenacity, passives, limitation) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (id, itemName, cost, attackDamage, criticalStrike, attackSpeed, onHitEffects, armorPenetration, lethality, abilityPower, mana, manaRegeneration, magicPenetration, magicLethality, health, healthRegeneration, armor, magicResistance, abilityHaste, movementSpeed, percentMovementSpeed, lifeSteal, omnivamp, healAndShieldPower, tenacity, passives, limitation)
+            "INSERT INTO items (id, itemName, cost, attackDamage, criticalStrike, attackSpeed, armorPenetration, lethality, abilityPower, mana, manaRegeneration, magicPenetration, magicLethality, health, healthRegeneration, armor, magicResistance, abilityHaste, movementSpeed, percentMovementSpeed, lifeSteal, omnivamp, healAndShieldPower, tenacity, actives, passives, limitation) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (id, itemName, cost, attackDamage, criticalStrike, attackSpeed, armorPenetration, lethality, abilityPower, mana, manaRegeneration, magicPenetration, magicLethality, health, healthRegeneration, armor, magicResistance, abilityHaste, movementSpeed, percentMovementSpeed, lifeSteal, omnivamp, healAndShieldPower, tenacity, actives, passives, limitation)
         )
         database.commit()
         return

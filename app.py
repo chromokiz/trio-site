@@ -41,6 +41,7 @@ def getItem():
 
 @site.route("/api/lol/images/<path:filename>")
 def getImage(filename):
+    filename = filename.lower()
     return flask.send_from_directory(imageFolder, filename)
 
 if __name__ == "__main__":
