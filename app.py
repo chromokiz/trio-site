@@ -39,6 +39,22 @@ def getItem():
 
     return flask.jsonify(dict(results))
 
+@site.route("/api/lol/stats/")
+def getStats():
+    results = DatabaseManager.GetStats()
+    return flask.jsonify(results)
+
+@site.route("/api/lol/sort/")
+def getSortedItems():
+    statQuery = flask.request.args.get("stat","").strip()
+    if statQuery=="":
+        return
+    results = DatabaseManager.GetItemsByStat(statQuery)
+    if results == None:
+        return
+        
+    return flask.jsonify(results)
+
 @site.route("/api/lol/images/<path:filename>")
 def getImage(filename):
     filename = filename.lower()
